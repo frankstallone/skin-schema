@@ -1,15 +1,20 @@
 ---
+import Brand from './Brand.astro';
 import { navigationLinks } from '../lib';
 ---
 
 <header class="box">
   <div
-    class="cluster font-mono font-black uppercase text-step-000"
+    class="cluster max-[360px]:gap-2xs font-mono font-black uppercase text-step-000"
     style="--cluster-horizontal-alignment: space-between;"
   >
-    <a href="/" class="link">Skin Schema</a>
+    <a href="/" class="link"><Brand /></a>
     <nav>
-      <ul role="list" class="cluster justify-center" style="margin-block: 0;">
+      <ul
+        role="list"
+        class="cluster justify-center max-[360px]:gap-2xs"
+        style="margin-block: 0;"
+      >
         {
           navigationLinks.map((link) => (
             <li>
