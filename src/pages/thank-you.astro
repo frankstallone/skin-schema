@@ -1,4 +1,5 @@
 ---
+import Brand from '../components/Brand.astro';
 import { Picture } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import creatorPortrait from '../assets/photograph-of-skin-schema.jpg';
@@ -18,7 +19,7 @@ import campaignStill from '../assets/2023-Creative-Minds-29-web.jpg';
 >
   <main class="thank-you-page" id="main">
     <header class="thank-you-nav" aria-label="Primary">
-      <a href="/" class="thank-you-brand">Skin Schema</a>
+      <a href="/" class="thank-you-brand"><Brand /></a>
       <nav>
         <a href="/#Process">Process</a>
         <a href="/#Rates">Rates</a>
@@ -385,6 +386,13 @@ import campaignStill from '../assets/2023-Creative-Minds-29-web.jpg';
     .thank-you-actions {
       align-items: start;
       flex-direction: column;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .thank-you-nav,
+    .thank-you-nav nav {
+      gap: var(--spacing-2xs);
     }
   }
 </style>
