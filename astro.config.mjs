@@ -17,7 +17,10 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const pathname = new URL(page).pathname.replace(/\/+$/, '');
-        return pathname !== '/palettes' && !/^\/store(?:\/|$)/.test(pathname);
+        return (
+          pathname !== '/palettes' &&
+          !/^\/(feedback|store)(?:\/|$)/.test(pathname)
+        );
       },
     }),
     partytown({
