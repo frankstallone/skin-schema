@@ -1,4 +1,5 @@
-import { getStore } from '@netlify/blobs';
+import { randomBytes } from 'node:crypto';
+import { feedbackPhotos, photoKey } from '../lib/feedback-photos';
 
 export const config = {
   method: 'POST',
@@ -31,7 +32,14 @@ export default async (request: Request) => {
     return new Response(null, { status: 400 });
   }
 
-  const key = `${crypto.randomUUID()}.jpg`;
-  await getStore('feedback-photos').set(key, new Uint8Array(jpeg).buffer);
-  return Response.json({ key }, { status: 201 });
+  const token = randomBytes(32).toString('base64url');
+  const key = photoKey(token);
+  const expiresAt = Date.now() + 7 * 24 * 60 * 60 * 1000;
+  await feedbackPhotos().set(key, new Uint8Array(jpeg).buffer, {
+    metadata: { expiresAt },
+  });
+  return Response.json(
+    { key, token },
+    { status: 201, headers: { 'Cache-Control': 'no-store' } },
+  );
 };
