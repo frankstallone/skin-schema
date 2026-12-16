@@ -45,6 +45,7 @@ export const prerender = true;
         class="flex min-w-0 flex-col gap-m"
       >
         <input type="hidden" name="form-name" value="feedback" />
+        <input type="hidden" name="photo-download-7-days" />
         <input type="hidden" name="photo" />
         <label hidden>Leave this blank <input name="bot-field" /></label>
         <div class="fields">
@@ -236,13 +237,13 @@ export const prerender = true;
   const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
   const error = form.querySelector<HTMLElement>('#feedback-error')!;
 
-  let photoKey = '';
+  let uploadedPhoto: Awaited<ReturnType<typeof uploadPhoto>> | undefined;
   const crop = createAvatarCrop(editor, () => {
-    photoKey = '';
+    uploadedPhoto = undefined;
   });
 
   async function updatePhoto() {
-    photoKey = '';
+    uploadedPhoto = undefined;
     crop.clear();
     const file = photo.files?.[0];
     remove.hidden = !file;
@@ -319,17 +320,20 @@ export const prerender = true;
     controls.forEach((control) => (control.disabled = true));
     submit.textContent = 'Sending…';
     try {
-      // Keep the private filename on retry, never send the file to Forms.
-      if (file && !photoKey) photoKey = await uploadPhoto(avatar);
+      // Retry the same upload if only the Forms request failed.
+      if (file && !uploadedPhoto) uploadedPhoto = await uploadPhoto(avatar);
       const body = new URLSearchParams();
       data.forEach((value, name) => body.set(name, String(value)));
-      body.set('photo', file ? photoKey : '');
+      if (file && uploadedPhoto) {
+        body.set('photo', uploadedPhoto.key);
+        body.set('photo-download-7-days', uploadedPhoto.downloadUrl);
+      }
       const response = await fetch(form.action, { method: 'POST', body });
       if (!response.ok) throw new Error();
       window.location.assign(form.action);
     } catch {
       error.textContent =
-        file && !photoKey
+        file && !uploadedPhoto
           ? 'Your photo couldn’t be uploaded. Try again or remove it to send just your feedback.'
           : 'Your feedback couldn’t be sent. Please check your connection and try again.';
     } finally {

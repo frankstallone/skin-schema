@@ -22,8 +22,14 @@ Review responses in Netlify under **Forms → feedback**. Only publish a quote
 when the client has explicitly granted permission in `permission-to-publish`.
 Nothing publishes automatically.
 
-If the response has a `photo` filename, find it in **Data & Storage → Blobs →
-feedback-photos**. Photos are stored separately from responses. Delete the
+For submissions with a photo, open the `photo-download-7-days` link in the
+notification to save the cropped JPEG. Only open links starting with
+`https://skinschema.com/feedback/photo/`. Anyone with the link can download
+that photo for seven days from upload, so keep the link private.
+
+After expiry, or for older submissions, look up the `photo` filename in Netlify
+under **Data & Storage → Blobs → feedback-photos**. Expiry only disables the
+link. Photos are stored separately from responses. Delete the
 matching photo when removing a response. An interrupted submission can leave
 an unmatched photo, so check for those when reviewing uploads.
 

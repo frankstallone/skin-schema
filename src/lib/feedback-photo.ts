@@ -123,7 +123,7 @@ export function createAvatarCrop(editor: HTMLElement, onChange: () => void) {
   };
 }
 
-export async function uploadPhoto(canvas: HTMLCanvasElement): Promise<string> {
+export async function uploadPhoto(canvas: HTMLCanvasElement) {
   // Netlify's Vite emulator reads function request bodies as text.
   const response = await fetch('/.netlify/functions/feedback-photo', {
     method: 'POST',
@@ -131,7 +131,10 @@ export async function uploadPhoto(canvas: HTMLCanvasElement): Promise<string> {
     body: JSON.stringify({ photo: canvas.toDataURL('image/jpeg', 0.9) }),
   });
   if (!response.ok) throw new Error('Photo upload failed');
-  const { key } = await response.json();
-  if (!key) throw new Error('Missing photo reference');
-  return key;
+  const { key, token } = await response.json();
+  if (typeof key !== 'string' || typeof token !== 'string') {
+    throw new Error('Missing photo reference');
+  }
+  const downloadUrl = new URL(`/feedback/photo/${token}`, window.location.origin);
+  return { key, downloadUrl: downloadUrl.href };
 }
