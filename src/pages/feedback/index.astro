@@ -1,0 +1,529 @@
+---
+import Brand from '../../components/Brand.astro';
+import { primaryAction } from '../../components/actionClasses';
+import Layout from '../../layouts/Layout.astro';
+
+export const prerender = true;
+---
+
+<Layout
+  meta={{
+    title: 'Share your experience | Skin Schema',
+    description: 'Tell Kseniya about your experience working with Skin Schema.',
+    robots: 'noindex, nofollow',
+    analytics: false,
+    themeColor: '#071310',
+  }}
+  mode="dark"
+  hideFooter
+>
+  <main id="main" class="mx-auto max-w-[78rem] px-s-l pb-xl">
+    <header class="py-s">
+      <a href="/" class="font-mono text-step-000 font-bold no-underline"
+        ><Brand /></a
+      >
+    </header>
+    <div class="feedback">
+      <div class="flex flex-col gap-s">
+        <h1
+          class="mt-0 max-w-[14ch] font-medium leading-flat tracking-[-0.035em]"
+        >
+          How was your experience?
+        </h1>
+        <p class="mt-0 max-w-[36ch]">
+          Thank you for trusting me with your brand. I’d love to hear what it
+          was like working together. A few sentences are plenty.
+        </p>
+      </div>
+      <form
+        id="feedback"
+        name="feedback"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        method="POST"
+        action="/feedback/thanks/"
+        class="flex min-w-0 flex-col gap-m"
+      >
+        <input type="hidden" name="form-name" value="feedback" />
+        <input type="hidden" name="photo" />
+        <label hidden>Leave this blank <input name="bot-field" /></label>
+        <div class="fields">
+          <label class="field col-span-full">
+            Your name
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="field">
+            Company or brand
+            <input
+              type="text"
+              name="company"
+              autocomplete="organization"
+              required
+            />
+          </label>
+          <label class="field">
+            Your role (optional)
+            <input type="text" name="role" autocomplete="organization-title" />
+          </label>
+          <div class="field col-span-full">
+            <label for="testimonial">Your experience</label>
+            <p id="prompt" class="hint">
+              What stood out to you? Was there anything that made your job
+              easier?
+            </p>
+            <textarea
+              id="testimonial"
+              name="testimonial"
+              rows="4"
+              required
+              aria-describedby="prompt"></textarea>
+          </div>
+        </div>
+        <div class="flex flex-col gap-s">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-x-xs">
+              <label class="field" for="photo">Profile photo (optional)</label>
+              <button id="remove-photo" type="button" hidden
+                >Remove photo</button
+              >
+            </div>
+            <noscript>Enable JavaScript to attach a photo.</noscript>
+            <div id="drop-zone" class="mt-2xs">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"
+                ></path>
+              </svg>
+              <div class="min-w-0 text-step-00">
+                <span id="photo-action" class="font-semibold"
+                  >Drop a photo here or <u>browse</u></span
+                >
+                <span id="photo-name" class="block truncate empty:hidden"
+                ></span>
+                <u id="replace-photo">Replace photo</u>
+                <span id="photo-hint" class="block"
+                  >JPG, PNG or WebP up to 5 MB</span
+                >
+              </div>
+              <input
+                id="photo"
+                type="file"
+                disabled
+                accept="image/jpeg,image/png,image/webp"
+                aria-describedby="photo-hint photo-error"
+              />
+            </div>
+            <p id="photo-error" role="alert" class="text-step-00 empty:hidden">
+            </p>
+            <div id="crop" hidden>
+              <div
+                class="flex flex-wrap items-center justify-center gap-s py-xs"
+              >
+                <canvas
+                  id="avatar"
+                  class="rounded-full"
+                  tabindex="0"
+                  role="group"
+                  aria-label="Position profile photo"
+                  aria-describedby="crop-hint"></canvas>
+                <div class="crop-controls">
+                  <p class="hint" id="crop-hint">
+                    Drag the photo or use the arrow keys to move it. Tap to
+                    center a point.
+                  </p>
+                  <div
+                    class="mt-xs flex items-center justify-between font-mono text-step-000 font-bold"
+                  >
+                    <label for="zoom">Zoom</label>
+                    <output id="zoom-value" for="zoom">100%</output>
+                  </div>
+                  <input
+                    id="zoom"
+                    type="range"
+                    min="100"
+                    max="400"
+                    value="100"
+                    class="m-0 h-l w-full cursor-pointer border-0 p-0 accent-action-primary-background-color"
+                  />
+                  <button id="reset-crop" type="button">Reset crop</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <label
+            class="flex cursor-pointer items-start gap-2xs text-step-00 leading-standard"
+          >
+            <span class="relative mt-3xs flex size-[1.15rem] shrink-0">
+              <input
+                type="checkbox"
+                id="permission"
+                name="permission-to-publish"
+                value="Yes, on skinschema.com with my name, company, role and any photo I provide."
+                class="m-0 size-full cursor-pointer accent-action-primary-background-color"
+              />
+              <svg
+                class="sparkles"
+                aria-hidden="true"
+                viewBox="-10 -10 20 20"
+                fill="currentColor"
+              >
+                <defs>
+                  <path id="glint" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8Z"
+                  ></path>
+                </defs>
+                <g>
+                  <use href="#glint" transform="translate(-19 -16) scale(.9)"
+                  ></use>
+                  <use href="#glint" transform="translate(9 -28) scale(.7)"
+                  ></use>
+                  <use href="#glint" transform="translate(-8 24) scale(.55)"
+                  ></use>
+                  <circle cx="16" cy="15" r="1.6"></circle>
+                </g>
+                <g>
+                  <use href="#glint" transform="translate(17 -19) scale(.8)"
+                  ></use>
+                  <use href="#glint" transform="translate(-23 8) scale(.55)"
+                  ></use>
+                  <circle cx="-6" cy="-24" r="1.8"></circle>
+                  <circle cx="7" cy="20" r="1.4"></circle>
+                </g>
+              </svg>
+            </span>
+            <span>
+              I’m happy for Skin Schema to share my feedback, name, company,
+              role and any photo I provide on skinschema.com. (Optional)
+            </span>
+          </label>
+        </div>
+        <div>
+          <button
+            type="submit"
+            class={`${primaryAction} cursor-pointer border-0 disabled:cursor-wait`}
+          >
+            Send feedback
+          </button>
+          <p id="feedback-error" role="alert" class="text-step-00 empty:hidden">
+          </p>
+        </div>
+      </form>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import { createAvatarCrop, uploadPhoto } from '../../lib/feedback-photo';
+
+  const form = document.querySelector<HTMLFormElement>('#feedback')!;
+  const photo = form.querySelector<HTMLInputElement>('#photo')!;
+  const dropZone = form.querySelector<HTMLElement>('#drop-zone')!;
+  const photoName = form.querySelector<HTMLElement>('#photo-name')!;
+  const photoError = form.querySelector<HTMLElement>('#photo-error')!;
+  const avatar = form.querySelector<HTMLCanvasElement>('#avatar')!;
+  const editor = form.querySelector<HTMLElement>('#crop')!;
+  const controls = form.querySelectorAll<
+    HTMLInputElement | HTMLButtonElement | HTMLTextAreaElement
+  >('input, button, textarea');
+  const remove = form.querySelector<HTMLButtonElement>('#remove-photo')!;
+  const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+  const error = form.querySelector<HTMLElement>('#feedback-error')!;
+
+  let photoKey = '';
+  const crop = createAvatarCrop(editor, () => {
+    photoKey = '';
+  });
+
+  async function updatePhoto() {
+    photoKey = '';
+    crop.clear();
+    const file = photo.files?.[0];
+    remove.hidden = !file;
+    photoName.textContent = file?.name ?? '';
+    dropZone.toggleAttribute('data-selected', !!file);
+    error.textContent = '';
+    let message = '';
+    if (file && !photo.accept.split(',').includes(file.type)) {
+      message = 'Choose a JPG, PNG or WebP image, or remove the photo.';
+    } else if (file && file.size > 5_000_000) {
+      message = 'Choose a photo under 5 MB, or remove the photo.';
+    }
+    photo.setCustomValidity(message);
+    photoError.textContent = message;
+    if (!file || message) return;
+
+    photo.setCustomValidity('Please wait for your photo to load.');
+    try {
+      const image = await createImageBitmap(file);
+      if (photo.files?.[0] !== file) {
+        image.close();
+        return;
+      }
+      crop.load(image);
+      photo.setCustomValidity('');
+    } catch {
+      if (photo.files?.[0] !== file) return;
+      const message =
+        'This photo couldn’t be opened. Choose another or remove it.';
+      photo.setCustomValidity(message);
+      photoError.textContent = message;
+    }
+  }
+
+  photo.disabled = false;
+  updatePhoto();
+  photo.addEventListener('change', updatePhoto);
+  dropZone.addEventListener('dragover', (event) => {
+    event.preventDefault();
+    if (photo.disabled || !event.dataTransfer?.types.includes('Files')) return;
+    event.dataTransfer.dropEffect = 'copy';
+    dropZone.setAttribute('data-dragging', '');
+  });
+  dropZone.addEventListener('dragleave', () => {
+    dropZone.removeAttribute('data-dragging');
+  });
+  dropZone.addEventListener('drop', (event) => {
+    event.preventDefault();
+    dropZone.removeAttribute('data-dragging');
+    if (photo.disabled) return;
+    const files = event.dataTransfer?.files;
+    if (files?.length !== 1) {
+      photoError.textContent = 'Drop one photo at a time.';
+      return;
+    }
+    photo.files = files;
+    updatePhoto();
+  });
+  remove.addEventListener('click', () => {
+    photo.value = '';
+    updatePhoto();
+    photo.focus();
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+
+    const data = new FormData(form);
+    const file = photo.files?.[0];
+    const buttonText = submit.textContent;
+    error.textContent = '';
+    editor.inert = true;
+    controls.forEach((control) => (control.disabled = true));
+    submit.textContent = 'Sending…';
+    try {
+      // Keep the private filename on retry, never send the file to Forms.
+      if (file && !photoKey) photoKey = await uploadPhoto(avatar);
+      const body = new URLSearchParams();
+      data.forEach((value, name) => body.set(name, String(value)));
+      body.set('photo', file ? photoKey : '');
+      const response = await fetch(form.action, { method: 'POST', body });
+      if (!response.ok) throw new Error();
+      window.location.assign(form.action);
+    } catch {
+      error.textContent =
+        file && !photoKey
+          ? 'Your photo couldn’t be uploaded. Try again or remove it to send just your feedback.'
+          : 'Your feedback couldn’t be sent. Please check your connection and try again.';
+    } finally {
+      editor.inert = false;
+      controls.forEach((control) => (control.disabled = false));
+      submit.textContent = buttonText;
+    }
+  });
+</script>
+
+<style>
+  .feedback {
+    display: grid;
+    align-items: start;
+    gap: var(--spacing-l-xl);
+    padding-block-start: var(--spacing-m-l);
+  }
+
+  .sparkles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .sparkles g {
+    opacity: 0;
+    transform-origin: center;
+  }
+
+  .sparkles g:first-of-type {
+    color: var(--color-surface-primary-background-color);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #permission:checked + .sparkles g {
+      animation: sparkle 580ms cubic-bezier(0.2, 0.75, 0.3, 1);
+    }
+
+    #permission:checked + .sparkles g:last-child {
+      animation-delay: 65ms;
+    }
+  }
+
+  @keyframes sparkle {
+    from {
+      transform: scale(0.35) rotate(-16deg);
+    }
+    18%,
+    48% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.12) rotate(6deg);
+    }
+  }
+
+  .fields {
+    display: grid;
+    gap: var(--spacing-s);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--spacing-3xs);
+    font: var(--font-weight-bold) var(--text-step-000) / var(--leading-fine)
+      var(--font-mono);
+  }
+
+  .field :is(input, textarea) {
+    border-width: 0 0 1px;
+    padding-inline: 0;
+    min-width: 0;
+    width: 100%;
+    font: var(--font-weight-medium) var(--text-step-0) / var(--leading-standard)
+      var(--font-base);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .hint {
+    margin: 0;
+    font: var(--font-weight-medium) var(--text-step-00) /
+      var(--leading-standard) var(--font-base);
+  }
+
+  #drop-zone {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-s) var(--spacing-xs);
+    border: 1px dashed var(--color-control-border-color);
+    color: var(--color-control-foreground-color);
+    text-underline-offset: 0.2em;
+  }
+
+  #drop-zone svg {
+    height: var(--spacing-m);
+  }
+
+  #drop-zone:hover,
+  #drop-zone:focus-within {
+    background: var(--color-surface-secondary-background-color);
+    border-color: currentColor;
+  }
+
+  #drop-zone:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: 0.25rem;
+  }
+
+  #drop-zone[data-dragging] {
+    background: var(--color-surface-primary-background-color);
+    color: var(--color-surface-primary-foreground-color);
+    border: 1px solid var(--color-surface-primary-border-color);
+  }
+
+  #drop-zone[data-selected] :is(#photo-action, #photo-hint),
+  #drop-zone:not([data-selected]) #replace-photo {
+    display: none;
+  }
+
+  #photo-hint,
+  #replace-photo {
+    font-size: var(--text-step-000);
+  }
+
+  #drop-zone:not([data-dragging]) #photo-hint {
+    opacity: 0.7;
+  }
+
+  #photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+  }
+
+  #photo::file-selector-button {
+    cursor: pointer;
+  }
+
+  #avatar {
+    width: min(100%, 12rem);
+    aspect-ratio: 1;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  #avatar:active {
+    cursor: grabbing;
+  }
+
+  .crop-controls {
+    flex: 1 1 13rem;
+    min-width: 0;
+  }
+
+  #remove-photo,
+  #reset-crop {
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--text-step-00);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    border: none;
+    padding: var(--spacing-3xs) 0;
+  }
+
+  @media (min-width: 760px) {
+    .feedback {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      column-gap: var(--spacing-xl-2xl);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

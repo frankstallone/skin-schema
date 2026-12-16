@@ -23,6 +23,7 @@
     "@astrojs/sitemap": "^3.7.6",
     "@aws-sdk/client-s3": "^3.1177.0",
     "@aws-sdk/s3-request-presigner": "^3.1177.0",
+    "@netlify/blobs": "^11.1.11",
     "@tailwindcss/vite": "^4.3.5",
     "@zachleat/details-utils": "^2.0.2",
     "@zachleat/table-saw": "^1.1.1",

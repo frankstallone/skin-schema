@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { primaryAction } from '../../components/actionClasses';
+---
+
+<Layout
+  meta={{
+    title: 'Thank you for your feedback | Skin Schema',
+    description: 'Thank you for sharing your experience with Kseniya.',
+    robots: 'noindex, nofollow',
+    analytics: false,
+    themeColor: '#071310',
+  }}
+  mode="dark"
+  hideFooter
+>
+  <main
+    id="main"
+    class="mx-auto flex flex-col min-h-svh max-w-[38rem] justify-center items-start gap-s p-s-l"
+  >
+    <h1 class="mt-0 font-medium leading-flat">Thank you for sharing.</h1>
+    <p class="mt-0">
+      I’ve received your feedback. I appreciate you taking the time to write and
+      I’m grateful we got to work together.
+    </p>
+    <p class="mt-0">Kseniya</p>
+    <a class={`${primaryAction} mt-s`} href="/">Return home</a>
+  </main>
+</Layout>
