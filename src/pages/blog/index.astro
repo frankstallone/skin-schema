@@ -6,7 +6,6 @@ import Header from '../../components/Header.astro';
 const allPosts = (await getCollection('blog')).sort(
   (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
 );
-// TODO: Create better meta tags for home page
 
 import hero from '../../assets/2023-Creative-Minds-38-hero.jpg';
 

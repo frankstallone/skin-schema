@@ -24,7 +24,6 @@ export default defineConfig({
       },
     }),
     partytown({
-      // Example: Add dataLayer.push as a forwarding-event.
       config: {
         forward: ['dataLayer.push'],
       },
