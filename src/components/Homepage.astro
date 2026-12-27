@@ -172,54 +172,36 @@ const pathname = Astro.url.pathname;
   }
 
   .homepage-brands {
-    align-items: center;
-    background: var(--color-surface-auxiliary-background-color);
     border-block: 1px solid
       color-mix(
         in srgb,
         var(--color-surface-auxiliary-foreground-color) 16%,
         transparent
       );
-    color: var(--color-surface-auxiliary-foreground-color);
     display: grid;
-    gap: var(--spacing-l-xl);
-    grid-template-columns: auto minmax(0, 1fr);
-    padding: var(--spacing-m) var(--spacing-s-l);
-  }
-
-  .homepage-brands > p {
-    color: var(--color-surface-auxiliary-foreground-color);
+    gap: var(--spacing-m);
+    padding: var(--spacing-m-l) var(--spacing-s-l);
   }
 
   .homepage-brands ul {
     align-items: center;
     display: grid;
-    gap: var(--spacing-m-l);
-    grid-template-columns: repeat(5, minmax(6.5rem, 1fr));
-    justify-items: center;
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    gap: var(--spacing-s-m) var(--spacing-m-l);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    inline-size: min(100%, 90rem);
+    margin: 0 auto;
   }
 
   .homepage-brands li {
-    align-items: center;
-    display: flex;
-    justify-content: center;
-    min-block-size: 3rem;
-  }
-
-  .homepage-brands picture {
-    align-items: center;
-    display: flex;
-    justify-content: center;
-    opacity: 0.86;
+    display: grid;
+    min-block-size: 2.75rem;
+    min-inline-size: 0;
+    place-items: center;
   }
 
   .homepage-brands img {
-    display: block;
-    filter: invert(1) grayscale(1);
-    max-inline-size: 100%;
+    filter: brightness(0) invert(1);
+    opacity: 0.86;
   }
 
   .homepage-creator {
@@ -1055,9 +1037,14 @@ const pathname = Astro.url.pathname;
     }
   }
 
+  @media (max-width: 1000px) {
+    .homepage-brands ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 900px) {
     .homepage-hero,
-    .homepage-brands,
     .homepage-creator,
     .homepage-creator ul,
     .homepage-range__intro,
@@ -1114,15 +1101,6 @@ const pathname = Astro.url.pathname;
       padding-block-end: var(--spacing-2xs);
     }
 
-    .homepage-brands ul {
-      gap: var(--spacing-m) var(--spacing-l);
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .homepage-brands li {
-      min-block-size: 2.75rem;
-    }
-
     .homepage-range__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1176,11 +1154,6 @@ const pathname = Astro.url.pathname;
 
     .homepage-brands ul {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .homepage-brands li:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-      justify-content: center;
     }
 
     .homepage-range__grid {

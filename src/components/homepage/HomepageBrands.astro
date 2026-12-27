@@ -1,24 +1,27 @@
 ---
-import { Picture } from 'astro:assets';
+import { Image } from 'astro:assets';
 import { brandLogos } from './data';
-import { homepageKicker } from './classes';
 ---
 
 <section
   class="homepage-brands"
-  aria-label="Brands we've worked with"
+  aria-labelledby="brands-heading"
   data-section-reveal="quiet"
 >
-  <p class={`${homepageKicker} max-[900px]:hidden`}>Brands we've worked with</p>
+  <h2
+    id="brands-heading"
+    class="m-zero text-center font-mono text-step-000 font-bold tracking-normal"
+  >
+    Brands we’ve worked with
+  </h2>
   <ul role="list">
     {
       brandLogos.map((logo) => (
         <li>
-          <Picture
+          <Image
             src={logo.src}
             alt={logo.alt}
-            class={`object-contain w-auto h-auto ${logo.className}`}
-            formats={['avif', 'webp']}
+            class={`h-auto ${logo.className}`}
           />
         </li>
       ))

@@ -9,10 +9,23 @@ import photoExample06 from '../../assets/photo-example-06.jpg';
 import photoExample08 from '../../assets/photo-example-08.jpg';
 import creatorPortrait from '../../assets/photograph-of-skin-schema.jpg';
 import armani from '../../assets/workedwith/armani-beauty.png';
+import ceceFreade from '../../assets/workedwith/cece-freade.png';
+import heretic from '../../assets/workedwith/heretic-parfum.png';
+import madameGabriela from '../../assets/workedwith/madame-gabriela.png';
 import naturopathica from '../../assets/workedwith/naturopathica.png';
+import nuna from '../../assets/workedwith/nuna-beauty-lab.png';
+import orpheus from '../../assets/workedwith/orpheus.svg';
+import perricone from '../../assets/workedwith/perricone-md.svg';
 import queen from '../../assets/workedwith/queen-musia.avif';
+import sabiRitual from '../../assets/workedwith/sabi-ritual.png';
+import saintJane from '../../assets/workedwith/saint-jane.png';
 import saya from '../../assets/workedwith/saya.webp';
+import skinMedica from '../../assets/workedwith/skinmedica.svg';
+import solawave from '../../assets/workedwith/solawave.svg';
+import somedaySunday from '../../assets/workedwith/someday-sunday.png';
+import spongelle from '../../assets/workedwith/spongelle.svg';
 import valentino from '../../assets/workedwith/valentino@2x.png';
+import valmont from '../../assets/workedwith/valmont.svg';
 
 export const creatorImages = {
   portrait: creatorPortrait,
@@ -20,31 +33,28 @@ export const creatorImages = {
 };
 
 export const brandLogos = [
+  { src: valentino, alt: 'Valentino', className: 'w-[8.5rem]' },
+  { src: armani, alt: 'Armani Beauty', className: 'w-[6rem]' },
+  { src: valmont, alt: 'Valmont', className: 'w-[7.5rem]' },
+  { src: skinMedica, alt: 'SkinMedica', className: 'w-[9rem]' },
+  { src: perricone, alt: 'Perricone MD', className: 'w-[9rem]' },
+  { src: saintJane, alt: 'Saint Jane Beauty', className: 'w-[8rem]' },
+  { src: naturopathica, alt: 'Naturopathica', className: 'w-[11rem]' },
+  { src: orpheus, alt: 'Orpheus Skin', className: 'w-[7rem]' },
+  { src: nuna, alt: 'NUNA Beauty Lab', className: 'w-[7.5rem]' },
+  { src: solawave, alt: 'Solawave', className: 'w-[7.5rem]' },
   {
-    src: valentino,
-    alt: 'Skin Schema has worked with Valentino',
-    className: 'max-h-[20px]',
+    src: madameGabriela,
+    alt: 'Madame Gabriela Beauty',
+    className: 'w-[10rem]',
   },
-  {
-    src: armani,
-    alt: 'Skin Schema has worked with Armani Beauty',
-    className: 'max-h-[40px]',
-  },
-  {
-    src: naturopathica,
-    alt: 'Skin Schema has worked with Naturopathica',
-    className: 'max-h-[20px]',
-  },
-  {
-    src: queen,
-    alt: 'Skin Schema has worked with Queen Musia',
-    className: 'max-h-[20px]',
-  },
-  {
-    src: saya,
-    alt: 'Skin Schema has worked with Saya',
-    className: 'max-h-[20px]',
-  },
+  { src: spongelle, alt: 'Spongellé', className: 'w-[8rem]' },
+  { src: heretic, alt: 'Heretic Parfum', className: 'w-[11rem]' },
+  { src: ceceFreade, alt: 'CeCe Freade', className: 'w-[6rem]' },
+  { src: saya, alt: 'Saya', className: 'w-[4rem]' },
+  { src: sabiRitual, alt: 'Sabi Ritual', className: 'w-[8.5rem]' },
+  { src: queen, alt: 'Queen Musia', className: 'w-[6.5rem]' },
+  { src: somedaySunday, alt: 'Someday Sunday', className: 'w-[6.5rem]' },
 ];
 
 export const proofPoints = [
